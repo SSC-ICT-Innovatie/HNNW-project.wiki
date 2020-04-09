@@ -123,3 +123,28 @@ Vervolgens als je ze wilt inladen in je view gebruik je de volgende code:
 ```
 <img src="{{ asset('storage/images/{de rest van je url}') }}">
 ```
+
+## Layout
+
+Navigatie links worden allemaal gedefinieerd in ```app/packages/Tessify/Core/resources/views/layouts/app.blade.php``` en de strings in ```app/packages/Tessify/Core/resources/lang/{en/nl}/layouts.php```.
+
+Dus daar zou je ook de juiste entries voor moeten invullen indien relevant.
+
+## Updaten
+
+Niet vergeten dat wanneer je een update wilt pushen naar Github en daarna de server dat je eerst de package moet committen en pushen en daarna de laravel app zelf. Zodra je de package pushed verander je namelijk bestanden waardoor de applicatie zelf weer changes krijgt en dan krijg je vervelende toestanden met detached heads en dat voelt even heftig als het klinkt.
+
+Dus voor een update ga je naar de HNNW applicatie root directory in je terminal en voer je de volgende commands uit om een update te pushen:
+
+```
+cd packages/Tessify/Core
+git add .
+git commit -m "mijn awesome update"
+git push origin master
+git push azure master (indien je een remote hebt ingesteld en je wilt publiceren naar de productie server)
+cd ../../..
+git add .
+git commit -m "mijn awesome update"
+git push origin master
+git push azure master
+```
